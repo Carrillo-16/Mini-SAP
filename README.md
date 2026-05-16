@@ -1,3 +1,13 @@
+---
+title: Mini-SAP ERP UMG
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+license: mit
+---
+
 # Mini-SAP ERP UMG
 
 Proyecto academico para Ingenieria de Software. Sistema ERP basado en modulos dinamicos, construido con ASP.NET Core MVC, Identity, Entity Framework Core y PostgreSQL.
