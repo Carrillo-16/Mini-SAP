@@ -1,0 +1,18 @@
+@model IEnumerable<Cliente>
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-primary" asp-action="Crear">Nuevo cliente</a>
+</div>
+
+<table class="table table-striped">
+    <thead><tr><th>NIT</th><th>Nombre</th><th>Telefono</th><th>Direccion</th><th>Activo</th></tr></thead>
+    <tbody>
+    @foreach (var cliente in Model)
+    {
+        <tr><td>@cliente.Nit</td><td>@cliente.Nombre</td><td>@cliente.Telefono</td><td>@cliente.Direccion</td><td>@(cliente.Activo ? "Si" : "No")</td></tr>
+    }
+    </tbody>
+</table>

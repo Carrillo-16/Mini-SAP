@@ -1,0 +1,29 @@
+@model ModuloDinamico
+@{
+    ViewData["Title"] = "Registros";
+}
+
+<div class="mb-3">
+    <a class="btn btn-primary" asp-action="Crear" asp-route-moduloId="@Model.Id">Nuevo registro</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            @foreach (var campo in Model.EsquemaCampos.Values) { <th>@campo.Etiqueta</th> }
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var registro in Model.Registros)
+    {
+        <tr>
+            @foreach (var campo in Model.EsquemaCampos.Keys)
+            {
+                <td>@(registro.Datos.TryGetValue(campo, out var valor) ? valor : "")</td>
+            }
+            <td>@registro.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+        </tr>
+    }
+    </tbody>
+</table>

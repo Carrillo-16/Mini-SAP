@@ -1,0 +1,24 @@
+@model IEnumerable<ModuloDinamico>
+@{
+    ViewData["Title"] = "Modulos";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-primary" asp-action="Crear">Nuevo modulo</a>
+</div>
+
+<div class="row g-3">
+@foreach (var modulo in Model)
+{
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">@modulo.NombreModulo</h2>
+                <p class="text-muted">@modulo.Descripcion</p>
+                <p class="small mb-2">@modulo.EsquemaCampos.Count campos, @modulo.Registros.Count registros, @modulo.Operaciones.Count operaciones</p>
+                <a class="btn btn-outline-primary btn-sm" asp-action="Detalle" asp-route-id="@modulo.Id">Abrir</a>
+            </div>
+        </div>
+    </div>
+}
+</div>

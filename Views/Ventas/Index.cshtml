@@ -1,0 +1,25 @@
+@model IEnumerable<Venta>
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-primary" asp-action="Crear">Nueva venta</a>
+</div>
+
+<table class="table table-striped">
+    <thead><tr><th>Numero</th><th>Cliente</th><th>Fecha</th><th>Lineas</th><th>Total</th><th>Estado</th></tr></thead>
+    <tbody>
+    @foreach (var venta in Model)
+    {
+        <tr>
+            <td>@venta.NumeroVenta</td>
+            <td>@venta.Cliente?.Nombre</td>
+            <td>@venta.FechaVenta.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@venta.Detalles.Count</td>
+            <td>Q @venta.Total.ToString("0.00")</td>
+            <td>@venta.Estado</td>
+        </tr>
+    }
+    </tbody>
+</table>

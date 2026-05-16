@@ -1,0 +1,24 @@
+@model CrearUsuarioVista
+@{
+    ViewData["Title"] = "Nuevo usuario";
+    var roles = (IEnumerable<string>)ViewBag.Roles;
+}
+
+<form asp-action="Crear" method="post" class="card">
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3"><label asp-for="NombreCompleto" class="form-label"></label><input asp-for="NombreCompleto" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Correo" class="form-label"></label><input asp-for="Correo" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Contrasena" class="form-label">Contrasena</label><input asp-for="Contrasena" class="form-control" /></div>
+        <div class="mb-3">
+            <label asp-for="Rol" class="form-label"></label>
+            <select asp-for="Rol" class="form-select">
+                @foreach (var rol in roles)
+                {
+                    <option value="@rol">@rol</option>
+                }
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+    </div>
+</form>

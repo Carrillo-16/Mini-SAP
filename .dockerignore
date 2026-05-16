@@ -1,0 +1,13 @@
+bin/
+obj/
+.git/
+.vs/
+.vscode/
+DataProtectionKeys/
+publicado/
+web-out.log
+web-err.log
+dev-5110.log
+server-start.log
+*.user
+*.suo

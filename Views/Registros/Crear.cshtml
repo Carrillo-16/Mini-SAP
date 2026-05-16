@@ -1,0 +1,19 @@
+@model RegistroFormularioVista
+@{
+    var modulo = (ModuloDinamico)ViewBag.Modulo;
+    ViewData["Title"] = "Nuevo registro";
+}
+
+<form asp-action="Crear" method="post" class="card">
+    <div class="card-body">
+        <input asp-for="ModuloId" type="hidden" />
+        @foreach (var campo in modulo.EsquemaCampos.Values)
+        {
+            <div class="mb-3">
+                <label class="form-label">@campo.Etiqueta</label>
+                <input name="Valores[@campo.NombreCampo]" value="@Model.Valores.GetValueOrDefault(campo.NombreCampo)" type="@(campo.TipoCampo == "numero" ? "number" : campo.TipoCampo == "fecha" ? "date" : "text")" class="form-control" />
+            </div>
+        }
+        <button class="btn btn-primary" type="submit">Guardar</button>
+    </div>
+</form>

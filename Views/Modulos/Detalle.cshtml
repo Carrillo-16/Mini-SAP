@@ -1,0 +1,26 @@
+@model ModuloDinamico
+@{
+    ViewData["Title"] = Model.NombreModulo;
+}
+
+<div class="mb-3">
+    <a class="btn btn-primary" asp-controller="Registros" asp-action="Crear" asp-route-moduloId="@Model.Id">Nuevo registro</a>
+    <a class="btn btn-outline-primary" asp-controller="Registros" asp-action="Index" asp-route-moduloId="@Model.Id">Ver registros</a>
+    <a class="btn btn-outline-secondary" asp-controller="Operaciones" asp-action="Crear" asp-route-moduloId="@Model.Id">Nueva operacion</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <p>@Model.Descripcion</p>
+        <h2 class="h5">Campos</h2>
+        <table class="table">
+            <thead><tr><th>Campo</th><th>Etiqueta</th><th>Tipo</th><th>Requerido</th></tr></thead>
+            <tbody>
+            @foreach (var campo in Model.EsquemaCampos.Values)
+            {
+                <tr><td>@campo.NombreCampo</td><td>@campo.Etiqueta</td><td>@campo.TipoCampo</td><td>@(campo.Requerido ? "Si" : "No")</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

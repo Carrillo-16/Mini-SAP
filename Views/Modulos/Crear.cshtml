@@ -1,0 +1,39 @@
+@model ModuloFormularioVista
+@{
+    ViewData["Title"] = "Nuevo modulo";
+}
+
+<form asp-action="Crear" method="post" class="card">
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="NombreModulo" class="form-label">Nombre</label>
+            <input asp-for="NombreModulo" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Descripcion" class="form-label"></label>
+            <textarea asp-for="Descripcion" class="form-control"></textarea>
+        </div>
+        <h2 class="h5">Campos dinamicos</h2>
+        @for (var i = 0; i < 5; i++)
+        {
+            var campo = Model.Campos.ElementAtOrDefault(i) ?? new CampoModuloVista();
+            <div class="row g-2 mb-2">
+                <div class="col-md-3"><input name="Campos[@i].NombreCampo" value="@campo.NombreCampo" class="form-control" placeholder="nombre_campo" /></div>
+                <div class="col-md-3"><input name="Campos[@i].Etiqueta" value="@campo.Etiqueta" class="form-control" placeholder="Etiqueta" /></div>
+                <div class="col-md-3">
+                    <select name="Campos[@i].TipoCampo" class="form-select">
+                        <option value="texto" selected="@(campo.TipoCampo == "texto")">Texto</option>
+                        <option value="numero" selected="@(campo.TipoCampo == "numero")">Numero</option>
+                        <option value="fecha" selected="@(campo.TipoCampo == "fecha")">Fecha</option>
+                    </select>
+                </div>
+                <div class="col-md-3 form-check pt-2">
+                    <input type="checkbox" name="Campos[@i].Requerido" value="true" class="form-check-input" checked="@campo.Requerido" />
+                    <label class="form-check-label">Requerido</label>
+                </div>
+            </div>
+        }
+        <button class="btn btn-primary" type="submit">Guardar</button>
+    </div>
+</form>

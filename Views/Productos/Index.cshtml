@@ -1,0 +1,24 @@
+@model IEnumerable<Producto>
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-primary" asp-action="Crear">Nuevo producto</a>
+</div>
+
+<table class="table table-striped">
+    <thead><tr><th>Codigo</th><th>Producto</th><th>Precio</th><th>Existencia</th><th>Activo</th></tr></thead>
+    <tbody>
+    @foreach (var producto in Model)
+    {
+        <tr>
+            <td>@producto.Codigo</td>
+            <td>@producto.Nombre</td>
+            <td>Q @producto.PrecioVenta.ToString("0.00")</td>
+            <td>@producto.Existencia</td>
+            <td>@(producto.Activo ? "Si" : "No")</td>
+        </tr>
+    }
+    </tbody>
+</table>

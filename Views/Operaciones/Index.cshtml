@@ -1,0 +1,23 @@
+@model IEnumerable<OperacionDinamica>
+@{
+    ViewData["Title"] = "Operaciones";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-primary" asp-action="Crear">Nueva operacion</a>
+</div>
+
+<table class="table table-striped">
+    <thead><tr><th>Operacion</th><th>Modulo</th><th>Formulas</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var operacion in Model)
+    {
+        <tr>
+            <td>@operacion.NombreOperacion</td>
+            <td>@operacion.Modulo?.NombreModulo</td>
+            <td>@string.Join(", ", operacion.Formulas.Select(f => $"{f.NombreResultado}={f.Expresion}"))</td>
+            <td><a class="btn btn-outline-primary btn-sm" asp-action="Detalle" asp-route-id="@operacion.Id">Ejecutar</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

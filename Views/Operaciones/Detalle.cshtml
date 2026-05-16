@@ -1,0 +1,20 @@
+@model ResultadoOperacionVista
+@{
+    ViewData["Title"] = Model.Operacion.NombreOperacion;
+    var columnas = Model.Operacion.ColumnasVisibles.Concat(Model.Operacion.Formulas.Select(f => f.NombreResultado)).ToList();
+}
+
+<table class="table table-striped">
+    <thead><tr>@foreach (var columna in columnas) { <th>@columna</th> }</tr></thead>
+    <tbody>
+    @foreach (var fila in Model.Filas)
+    {
+        <tr>
+        @foreach (var columna in columnas)
+        {
+            <td>@fila.GetValueOrDefault(columna)</td>
+        }
+        </tr>
+    }
+    </tbody>
+</table>

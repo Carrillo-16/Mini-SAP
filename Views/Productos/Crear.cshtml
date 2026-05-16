@@ -1,0 +1,17 @@
+@model Producto
+@{
+    ViewData["Title"] = "Nuevo producto";
+}
+
+<form asp-action="Crear" method="post" class="card">
+    <div class="card-body">
+        <div class="mb-3"><label asp-for="Codigo" class="form-label"></label><input asp-for="Codigo" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Nombre" class="form-label"></label><input asp-for="Nombre" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="Descripcion" class="form-label"></label><textarea asp-for="Descripcion" class="form-control"></textarea></div>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label asp-for="PrecioVenta" class="form-label">Precio de venta</label><input asp-for="PrecioVenta" class="form-control" type="number" step="0.01" /></div>
+            <div class="col-md-6 mb-3"><label asp-for="Existencia" class="form-label"></label><input asp-for="Existencia" class="form-control" type="number" step="0.01" /></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+    </div>
+</form>

@@ -1,0 +1,18 @@
+@model IEnumerable<UsuarioListadoVista>
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-primary" asp-action="Crear">Nuevo usuario</a>
+</div>
+
+<table class="table table-striped">
+    <thead><tr><th>Nombre</th><th>Correo</th><th>Roles</th></tr></thead>
+    <tbody>
+    @foreach (var usuario in Model)
+    {
+        <tr><td>@usuario.NombreCompleto</td><td>@usuario.Correo</td><td>@usuario.Roles</td></tr>
+    }
+    </tbody>
+</table>
