@@ -1,6 +1,6 @@
 # Mini-SAP ERP UMG
 
-Sistema ERP academico basado en modulos dinamicos, construido con ASP.NET Core MVC, Identity, Entity Framework Core y PostgreSQL.
+Proyecto academico para Ingenieria de Software. Sistema ERP basado en modulos dinamicos, construido con ASP.NET Core MVC, Identity, Entity Framework Core y PostgreSQL.
 
 ## Requisitos
 
@@ -10,7 +10,7 @@ Sistema ERP academico basado en modulos dinamicos, construido con ASP.NET Core M
 
 ## Cadena de conexion
 
-La cadena esta en `appsettings.json`:
+La cadena local esta en `appsettings.json`:
 
 ```json
 "Host=localhost;Port=5432;Database=mini_sap_erp_umg;Username=postgres;Password=123456"
@@ -18,91 +18,59 @@ La cadena esta en `appsettings.json`:
 
 Si tu usuario `postgres` usa otra contrasena, cambia solo el valor de `Password`.
 
-## Crear base de datos
+En despliegue usa variable de entorno:
 
-Desde pgAdmin o `psql`, crea la base:
-
-```sql
-CREATE DATABASE mini_sap_erp_umg;
-```
-
-Si usas `psql`:
-
-```powershell
-psql -U postgres -c "CREATE DATABASE mini_sap_erp_umg;"
+```text
+ConnectionStrings__ConexionPrincipal
 ```
 
 ## Migraciones
 
-```powershell
-dotnet ef migrations add Inicial
-dotnet ef database update
-```
-
-La migracion `Inicial` ya fue creada. Si PostgreSQL no estaba activo durante la preparacion, solo ejecuta:
+La migracion `Inicial` ya fue creada. Para aplicar la base:
 
 ```powershell
 dotnet ef database update
 ```
 
-## Ejecutar
+## Ejecutar local
 
 ```powershell
-dotnet run
+dotnet run --no-build --no-launch-profile --urls http://localhost:5107
 ```
 
-Luego abre la URL que muestre la consola, normalmente `https://localhost:xxxx` o `http://localhost:xxxx`.
-
-Para ejecutarlo claramente como aplicacion web local en un puerto fijo:
+O usa:
 
 ```powershell
-dotnet run --urls http://localhost:5107
+.\levantar-web.cmd
 ```
 
-Abre:
+Luego abre:
 
 ```text
 http://localhost:5107
 ```
 
-No abras directamente `bin\Debug\net9.0\MiniSAP_ERP_UMG.exe`; ese archivo es el host compilado de ASP.NET Core y puede mostrar una ventana de error si falta PostgreSQL o si Windows bloquea algun permiso de consola. Para presentacion y despliegue usa siempre `dotnet run` o `dotnet publish`.
+No abras directamente `bin\Debug\net9.0\MiniSAP_ERP_UMG.exe`. Para presentacion y despliegue usa `dotnet run`, `dotnet publish` o Docker.
 
 ## Acceso inicial
 
-- Correo: `admin@umg.com`
-- Contrasena: `Admin123*`
-
-## Subir a GitHub
-
-```powershell
-git init
-git add .
-git commit -m "Implementar Mini-SAP ERP UMG"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-git push -u origin main
+```text
+admin@umg.com
+Admin123*
 ```
 
-## Publicar para despliegue web
-
-Genera una carpeta publicable:
+## Publicar carpeta
 
 ```powershell
 dotnet publish -c Release -o .\publicado
 ```
 
-Esa carpeta `publicado` se puede subir a un hosting compatible con ASP.NET Core. Para una presentacion academica local, basta con:
+Probar publicado:
 
 ```powershell
-dotnet run --urls http://localhost:5107
+cd .\publicado
+dotnet MiniSAP_ERP_UMG.dll --urls http://localhost:5107
 ```
-
-Opciones comunes para desplegar ASP.NET Core MVC con PostgreSQL:
-
-- IIS en Windows con ASP.NET Core Hosting Bundle
-- Azure App Service con Azure Database for PostgreSQL
-- Render o Railway usando un servicio web .NET y una base PostgreSQL
-- VPS con Nginx como proxy reverso hacia Kestrel
 
 ## Despliegue en Hugging Face Spaces
 
@@ -125,15 +93,10 @@ Host=TU_HOST;Port=5432;Database=TU_DB;Username=TU_USUARIO;Password=TU_PASSWORD;S
 Luego crea un Space nuevo:
 
 - Space SDK: `Docker`
-- Repository: sube este proyecto o sincroniza desde GitHub
+- Repository: este repo en la rama `Desarrollador`
 - Hardware: `CPU Basic`
 
-La aplicacion ejecuta migraciones automaticamente al arrancar y crea el usuario inicial:
-
-```text
-admin@umg.com
-Admin123*
-```
+La aplicacion ejecuta migraciones automaticamente al arrancar y crea el usuario inicial.
 
 ## Despliegue en Render
 
@@ -141,6 +104,7 @@ Render free puede quedarse corto para proyectos pesados, pero este ASP.NET MVC e
 
 Configuracion sugerida:
 
+- Branch: `Desarrollador`
 - Build Command:
 
 ```bash
